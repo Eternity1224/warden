@@ -1,0 +1,23 @@
+/phpmyadmin/|medium|Interface phpMyAdmin accessible
+/pma/|medium|Interface phpMyAdmin accessible
+/adminer.php|medium|Adminer accessible
+/adminer/|medium|Adminer accessible
+/manager/html|medium|Tomcat Manager accessible
+/_profiler/|medium|Symfony Profiler exposé
+/telescope|medium|Laravel Telescope exposé
+/wp-admin/install.php|medium|Page d'installation WordPress accessible
+/console/|medium|Console d'administration accessible
+/admin/|low|Interface d'administration accessible
+/administrator/|low|Interface d'administration accessible
+/backup/|low|Dossier de sauvegarde accessible
+/backups/|low|Dossier de sauvegarde accessible
+/tmp/|low|Dossier temporaire accessible
+/debug|low|Page de débogage accessible
+/metrics|low|Métriques applicatives exposées
+/graphiql|low|Interface GraphiQL exposée
+/jenkins/|low|Jenkins accessible
+/graphql|info|Endpoint GraphQL accessible
+/api/docs|info|Documentation d'API accessible
+/test/|info|Dossier de test accessible
+/old/|info|Ancien dossier accessible
+/cgi-bin/|info|Dossier cgi-bin accessible

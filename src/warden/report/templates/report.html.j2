@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="WARDEN {{ report.tool.version }}">
+<title>Rapport WARDEN : {{ report.scan.target }}</title>
+<style>
+{{ css|safe }}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<p class="brand">WARDEN</p>
+<h1>Rapport de reconnaissance</h1>
+<p class="target">{{ report.scan.target }}</p>
+<dl class="meta">
+<div><dt>Mode</dt><dd>{{ report.scan.mode }}</dd></div>
+<div><dt>Début</dt><dd>{{ report.scan.started_at[:19]|replace('T', ' ') }} UTC</dd></div>
+<div><dt>Durée</dt><dd>{{ "%.1f"|format(report.scan.duration_seconds) }} s</dd></div>
+<div><dt>Requêtes</dt><dd>{{ report.scan.requests }} envoyées, {{ report.scan.blocked_requests }} bloquées</dd></div>
+<div><dt>Plugins</dt><dd>{{ report.summary.plugins.executed }} exécutés, {{ report.summary.plugins.skipped }} ignorés, {{ report.summary.plugins.failed }} en erreur</dd></div>
+</dl>
+</div>
+</header>
+<main class="wrap">
+
+{% if not report.summary.coverage_complete %}
+<div class="banner" role="alert">
+<strong>Couverture incomplète.</strong> Certains plugins n'ont pas pu s'exécuter : l'absence de finding ne prouve pas l'absence de faille.
+<ul>
+{% for issue in report.coverage.issues %}
+<li>{{ issue }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+
+<section id="summary">
+<h2>Résumé</h2>
+<div class="cards">
+{% for sev in severities %}
+<div class="card sev-{{ sev }}"><span class="count">{{ report.summary.by_severity[sev] }}</span><span class="label">{{ labels[sev] }}</span></div>
+{% endfor %}
+</div>
+</section>
+
+<section id="findings">
+<h2>Findings ({{ report.summary.total_findings }})</h2>
+{% if report.summary.total_findings == 0 %}
+<p class="muted">Aucun finding.</p>
+{% else %}
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Filtrer par sévérité">
+<button type="button" class="chip active" data-filter="all">Tous ({{ report.summary.total_findings }})</button>
+{% for sev in severities %}
+{% if report.summary.by_severity[sev] %}
+<button type="button" class="chip sev-{{ sev }}" data-filter="{{ sev }}">{{ labels[sev] }} ({{ report.summary.by_severity[sev] }})</button>
+{% endif %}
+{% endfor %}
+</div>
+<input id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher dans les findings">
+<button type="button" id="expand">Tout ouvrir</button>
+<button type="button" id="collapse">Tout fermer</button>
+</div>
+<p class="muted"><span id="shown">{{ report.summary.total_findings }}</span> finding(s) affiché(s)</p>
+<p id="empty" class="muted" hidden>Aucun finding ne correspond à ce filtre.</p>
+{% for f in report.findings %}
+<details class="finding sev-{{ f.severity }}" data-severity="{{ f.severity }}" data-text="{{ (f.title ~ ' ' ~ (f.url or '') ~ ' ' ~ f.plugin ~ ' ' ~ (f.parameter or '') ~ ' ' ~ (f.cwe or ''))|lower }}">
+<summary>
+<span class="badge">{{ labels[f.severity] }}</span>
+<span class="ftitle">{{ f.title }}</span>
+<span class="conf">{{ conf_labels[f.confidence] }}</span>
+</summary>
+<div class="body">
+<dl class="facts">
+{% if f.url %}
+<dt>Où</dt><dd>{{ f.method or 'GET' }} {{ f.url }}</dd>
+{% endif %}
+{% if f.parameter %}
+<dt>Paramètre</dt><dd>{{ f.parameter }}</dd>
+{% endif %}
+<dt>Plugin</dt><dd>{{ f.plugin }}</dd>
+{% if f.cwe %}
+<dt>CWE</dt><dd>{{ f.cwe }}</dd>
+{% endif %}
+{% if f.owasp %}
+<dt>OWASP</dt><dd>{{ f.owasp }}</dd>
+{% endif %}
+</dl>
+{% if f.description %}
+<h3>Description</h3>
+<p>{{ f.description }}</p>
+{% endif %}
+{% if f.evidence %}
+<h3>Preuve</h3>
+<pre>{{ f.evidence }}</pre>
+{% endif %}
+{% if f.request %}
+<h3>Requête</h3>
+<pre>{{ f.request }}</pre>
+{% endif %}
+{% if f.response %}
+<h3>Réponse</h3>
+<pre>{{ f.response }}</pre>
+{% endif %}
+{% if f.remediation %}
+<h3>Recommandation</h3>
+<p>{{ f.remediation }}</p>
+{% endif %}
+{% if f.references %}
+<h3>Références</h3>
+<ul>
+{% for ref in f.references %}
+{% if ref.startswith('http://') or ref.startswith('https://') %}
+<li><a href="{{ ref }}" rel="noopener noreferrer">{{ ref }}</a></li>
+{% else %}
+<li>{{ ref }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+{% endif %}
+</div>
+</details>
+{% endfor %}
+{% endif %}
+</section>
+
+<section id="surface">
+<h2>Surface d'attaque</h2>
+<h3>Technologies</h3>
+{% if report.attack_surface.technologies %}
+<ul class="chips">
+{% for tech in report.attack_surface.technologies %}
+<li class="tag">{{ tech.name }}{% if tech.version %} {{ tech.version }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="muted">Aucune technologie détectée.</p>
+{% endif %}
+<h3>Sous-domaines</h3>
+{% if report.attack_surface.subdomains %}
+<ul class="chips">
+{% for host in report.attack_surface.subdomains %}
+<li class="tag">{{ host }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="muted">Aucun sous-domaine découvert.</p>
+{% endif %}
+<h3>Endpoints ({{ report.attack_surface.endpoints|length }})</h3>
+{% if report.attack_surface.endpoints %}
+<details>
+<summary>Afficher la liste</summary>
+<div class="scroll">
+<table>
+<thead><tr><th>Méthode</th><th>URL</th><th>Statut</th><th>Paramètres</th></tr></thead>
+<tbody>
+{% for e in report.attack_surface.endpoints %}
+<tr>
+<td>{{ e.method }}</td>
+<td class="url">{{ e.url }}</td>
+<td>{{ e.status_code if e.status_code is not none else '-' }}</td>
+<td>{% for p in e.params %}{{ p.name }} ({{ p.location }}){% if not loop.last %}, {% endif %}{% else %}-{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% else %}
+<p class="muted">Aucun endpoint.</p>
+{% endif %}
+</section>
+
+<section id="coverage">
+<h2>Couverture</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Plugin</th><th>Phase</th><th>Statut</th><th>Détail</th></tr></thead>
+<tbody>
+{% for item in report.coverage.executed %}
+<tr><td>{{ item.name }}</td><td>{{ item.phase }}</td><td>Exécuté</td><td>{{ item.findings }} finding(s), {{ "%.1f"|format(item.duration_seconds) }} s</td></tr>
+{% endfor %}
+{% for item in report.coverage.skipped %}
+<tr><td>{{ item.name }}</td><td>{{ item.phase }}</td><td>Ignoré</td><td>{{ item.reason }}</td></tr>
+{% endfor %}
+{% for item in report.coverage.failed %}
+<tr><td>{{ item.name }}</td><td>{{ item.phase }}</td><td>En erreur</td><td>{{ item.error }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="limits">
+<h2>Limites</h2>
+<ul>
+{% for item in report.limitations %}
+<li>{{ item }}</li>
+{% endfor %}
+</ul>
+</section>
+
+</main>
+<footer class="wrap">
+Généré par WARDEN {{ report.tool.version }} le {{ report.generated_at[:19]|replace('T', ' ') }} UTC. Usage autorisé uniquement.
+</footer>
+<script>
+{{ js|safe }}
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="WARDEN 0.1.0">
+<title>Rapport WARDEN : https://ouritek.com/</title>
+<style>
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d1d9e0;
+  --accent: #0969da;
+  --code-bg: #f6f8fa;
+  --critical: #82071e;
+  --high: #cf222e;
+  --medium: #bc4c00;
+  --low: #7d5a00;
+  --info: #0969da;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --code-bg: #0d1117;
+    --critical: #ff8182;
+    --high: #ff7b72;
+    --medium: #f0883e;
+    --low: #d4a72c;
+    --info: #58a6ff;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.top { background: var(--surface); border-bottom: 1px solid var(--border); padding: 28px 0 22px; }
+.brand { margin: 0; font-weight: 700; letter-spacing: 0.2em; color: var(--accent); font-size: 13px; }
+h1 { margin: 0.2em 0 0; font-size: 26px; }
+.target { margin: 0.2em 0 18px; color: var(--muted); word-break: break-all; }
+
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 24px; margin: 0; }
+.meta div { min-width: 0; }
+.meta dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.meta dd { margin: 0; word-break: break-word; }
+
+main { padding: 8px 20px 40px; }
+section { margin-top: 32px; }
+h2 { font-size: 19px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 13px; margin: 14px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.sev-critical { --sev: var(--critical); }
+.sev-high { --sev: var(--high); }
+.sev-medium { --sev: var(--medium); }
+.sev-low { --sev: var(--low); }
+.sev-info { --sev: var(--info); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--sev); border-radius: 8px; padding: 12px 14px; }
+.card .count { display: block; font-size: 28px; font-weight: 700; color: var(--sev); line-height: 1.1; }
+.card .label { color: var(--muted); font-size: 13px; }
+
+.banner { margin-top: 20px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--medium); background: var(--surface); }
+.banner strong { color: var(--medium); }
+.banner ul { margin: 6px 0 0; padding-left: 20px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+button, input[type=search] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 11px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toolbar input { flex: 1 1 200px; min-width: 140px; }
+
+.finding { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--sev); border-radius: 8px; margin-bottom: 10px; }
+.finding summary { cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.badge { border: 1px solid var(--sev); color: var(--sev); border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.ftitle { font-weight: 600; flex: 1 1 260px; }
+.conf { color: var(--muted); font-size: 13px; }
+.body { padding: 4px 16px 14px; border-top: 1px solid var(--border); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 12px 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; word-break: break-all; }
+
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+td.url { word-break: break-all; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.tag { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px; font-size: 13px; }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+footer { color: var(--muted); font-size: 13px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--border); }
+
+@media print {
+  .toolbar { display: none; }
+  body { background: #fff; }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<p class="brand">WARDEN</p>
+<h1>Rapport de reconnaissance</h1>
+<p class="target">https://ouritek.com/</p>
+<dl class="meta">
+<div><dt>Mode</dt><dd>full</dd></div>
+<div><dt>Début</dt><dd>2026-12-14 07:57:39 UTC</dd></div>
+<div><dt>Durée</dt><dd>2.2 s</dd></div>
+<div><dt>Requêtes</dt><dd>5 envoyées, 0 bloquées</dd></div>
+<div><dt>Plugins</dt><dd>3 exécutés, 0 ignorés, 0 en erreur</dd></div>
+</dl>
+</div>
+</header>
+<main class="wrap">
+
+
+<section id="summary">
+<h2>Résumé</h2>
+<div class="cards">
+<div class="card sev-critical"><span class="count">0</span><span class="label">Critique</span></div>
+<div class="card sev-high"><span class="count">0</span><span class="label">Élevée</span></div>
+<div class="card sev-medium"><span class="count">0</span><span class="label">Moyenne</span></div>
+<div class="card sev-low"><span class="count">0</span><span class="label">Faible</span></div>
+<div class="card sev-info"><span class="count">0</span><span class="label">Info</span></div>
+</div>
+</section>
+
+<section id="findings">
+<h2>Findings (0)</h2>
+<p class="muted">Aucun finding.</p>
+</section>
+
+<section id="surface">
+<h2>Surface d'attaque</h2>
+<h3>Technologies</h3>
+<p class="muted">Aucune technologie détectée.</p>
+<h3>Sous-domaines</h3>
+<p class="muted">Aucun sous-domaine découvert.</p>
+<h3>Endpoints (2)</h3>
+<details>
+<summary>Afficher la liste</summary>
+<div class="scroll">
+<table>
+<thead><tr><th>Méthode</th><th>URL</th><th>Statut</th><th>Paramètres</th></tr></thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td class="url">https://ouritek.com/</td>
+<td>200</td>
+<td>name (query), email (query), company (query), project_type (query), message (query), website (query)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td class="url">https://ouritek.com/contact.php</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+
+<section id="coverage">
+<h2>Couverture</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Plugin</th><th>Phase</th><th>Statut</th><th>Détail</th></tr></thead>
+<tbody>
+<tr><td>crawler</td><td>crawl</td><td>Exécuté</td><td>0 finding(s), 1.4 s</td></tr>
+<tr><td>forms_params</td><td>crawl</td><td>Exécuté</td><td>0 finding(s), 0.0 s</td></tr>
+<tr><td>js_endpoints</td><td>crawl</td><td>Exécuté</td><td>0 finding(s), 0.7 s</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="limits">
+<h2>Limites</h2>
+<ul>
+<li>Analyse automatisée : elle ne remplace pas un audit manuel (logique métier, contrôle d&#39;accès, chaînes d&#39;attaque).</li>
+<li>Les findings de confiance « À vérifier » sont des indices à confirmer manuellement.</li>
+<li>Seuls les plugins listés dans la couverture ont été exécutés ; l&#39;absence de finding ne prouve pas l&#39;absence de faille.</li>
+<li>Les valeurs sensibles (cookies, jetons, secrets) sont masquées ou non conservées dans ce rapport.</li>
+</ul>
+</section>
+
+</main>
+<footer class="wrap">
+Généré par WARDEN 0.1.0 le 2026-12-14 07:57:42 UTC. Usage autorisé uniquement.
+</footer>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll(".finding"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var search = document.getElementById("search");
+  var shown = document.getElementById("shown");
+  var empty = document.getElementById("empty");
+  var expand = document.getElementById("expand");
+  var collapse = document.getElementById("collapse");
+  var active = "all";
+
+  if (!search || !shown) {
+    return;
+  }
+
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    var count = 0;
+    items.forEach(function (item) {
+      var matchSeverity = active === "all" || item.getAttribute("data-severity") === active;
+      var text = item.getAttribute("data-text") || "";
+      var matchText = !query || text.indexOf(query) !== -1;
+      var visible = matchSeverity && matchText;
+      item.hidden = !visible;
+      if (visible) {
+        count += 1;
+      }
+    });
+    shown.textContent = String(count);
+    if (empty) {
+      empty.hidden = count !== 0;
+    }
+  }
+
+  function setOpen(open) {
+    items.forEach(function (item) {
+      if (!item.hidden) {
+        item.open = open;
+      }
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      active = chip.getAttribute("data-filter");
+      chips.forEach(function (other) {
+        other.classList.toggle("active", other === chip);
+      });
+      apply();
+    });
+  });
+
+  search.addEventListener("input", apply);
+  if (expand) {
+    expand.addEventListener("click", function () { setOpen(true); });
+  }
+  if (collapse) {
+    collapse.addEventListener("click", function () { setOpen(false); });
+  }
+})();
+
+</script>
+</body>
+</html>

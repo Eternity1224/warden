@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "WARDEN",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-14T08:00:16+00:00",
+  "scan": {
+    "target": "https://training.fortinet.com/",
+    "mode": "full",
+    "started_at": "2026-12-14T08:00:13+00:00",
+    "finished_at": "2026-12-14T08:00:16+00:00",
+    "duration_seconds": 2.96,
+    "requests": 3,
+    "blocked_requests": 0,
+    "config": {
+      "target": "https://training.fortinet.com/",
+      "mode": "full",
+      "plugins": [
+        "tech_detect",
+        "cookies",
+        "security_headers"
+      ],
+      "scope_file": null,
+      "include_subdomains": false,
+      "allow_intrusive": false,
+      "rate": 2.0,
+      "timeout": 10.0,
+      "concurrency": 10,
+      "proxy": null,
+      "verify_tls": true,
+      "formats": [
+        "html",
+        "md",
+        "json"
+      ],
+      "output_dir": "output"
+    }
+  },
+  "summary": {
+    "total_findings": 5,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 1,
+      "info": 2
+    },
+    "by_confidence": {
+      "confirmed": 5,
+      "probable": 0,
+      "tentative": 0
+    },
+    "plugins": {
+      "executed": 3,
+      "skipped": 0,
+      "failed": 0
+    },
+    "endpoints": 1,
+    "technologies": 1,
+    "subdomains": 0,
+    "coverage_complete": true
+  },
+  "attack_surface": {
+    "technologies": [
+      {
+        "name": "nginx",
+        "version": null
+      }
+    ],
+    "subdomains": [],
+    "endpoints": [
+      {
+        "url": "https://training.fortinet.com/",
+        "method": "GET",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "source": "seed",
+        "params": []
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "851fdfe3893f83b3",
+      "plugin": "cookies",
+      "title": "Cookie sans attribut Secure",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "url": "https://training.fortinet.com/",
+      "method": "GET",
+      "parameter": "cookiesession1",
+      "description": "Le cookie « cookiesession1 » ressemble à un cookie de session est émis avec des attributs de protection insuffisants.",
+      "evidence": "Set-Cookie: cookiesession1=****; Expires=Tue, 14 Dec 2027 08:00:16 GMT; Path=/",
+      "request": "GET https://training.fortinet.com/",
+      "response": "",
+      "remediation": "Ajouter l'attribut Secure pour que le cookie ne transite jamais en clair.",
+      "references": [
+        "https://owasp.org/www-community/controls/SecureCookieAttribute"
+      ],
+      "cwe": "CWE-614",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "found_at": "2026-12-14T08:00:16+00:00"
+    },
+    {
+      "id": "cc87c566c04eee1b",
+      "plugin": "cookies",
+      "title": "Cookie sans attribut HttpOnly",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "url": "https://training.fortinet.com/",
+      "method": "GET",
+      "parameter": "cookiesession1",
+      "description": "Le cookie « cookiesession1 » ressemble à un cookie de session est émis avec des attributs de protection insuffisants.",
+      "evidence": "Set-Cookie: cookiesession1=****; Expires=Tue, 14 Dec 2027 08:00:16 GMT; Path=/",
+      "request": "GET https://training.fortinet.com/",
+      "response": "",
+      "remediation": "Ajouter l'attribut HttpOnly pour interdire la lecture par JavaScript.",
+      "references": [
+        "https://owasp.org/www-community/controls/SecureCookieAttribute"
+      ],
+      "cwe": "CWE-1004",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "found_at": "2026-12-14T08:00:16+00:00"
+    },
+    {
+      "id": "6fb4c271cf8fff3c",
+      "plugin": "cookies",
+      "title": "Cookie sans attribut SameSite",
+      "severity": "low",
+      "confidence": "confirmed",
+      "url": "https://training.fortinet.com/",
+      "method": "GET",
+      "parameter": "cookiesession1",
+      "description": "Le cookie « cookiesession1 » ressemble à un cookie de session est émis avec des attributs de protection insuffisants.",
+      "evidence": "Set-Cookie: cookiesession1=****; Expires=Tue, 14 Dec 2027 08:00:16 GMT; Path=/",
+      "request": "GET https://training.fortinet.com/",
+      "response": "",
+      "remediation": "Définir SameSite=Lax ou SameSite=Strict pour limiter les requêtes inter-sites.",
+      "references": [
+        "https://owasp.org/www-community/controls/SecureCookieAttribute"
+      ],
+      "cwe": "CWE-1275",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "found_at": "2026-12-14T08:00:16+00:00"
+    },
+    {
+      "id": "bf9a4a830dafd213",
+      "plugin": "tech_detect",
+      "title": "Technologies détectées",
+      "severity": "info",
+      "confidence": "confirmed",
+      "url": "https://training.fortinet.com/",
+      "method": "GET",
+      "parameter": null,
+      "description": "Technologies identifiées : nginx.",
+      "evidence": "server: nginx",
+      "request": "GET https://training.fortinet.com/",
+      "response": "",
+      "remediation": "Masquer les numéros de version dans les en-têtes et les balises publiques.",
+      "references": [],
+      "cwe": "CWE-200",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "found_at": "2026-12-14T08:00:15+00:00"
+    },
+    {
+      "id": "ba0a0d2b97634242",
+      "plugin": "security_headers",
+      "title": "En-tête Permissions-Policy absent",
+      "severity": "info",
+      "confidence": "confirmed",
+      "url": "https://training.fortinet.com/",
+      "method": "GET",
+      "parameter": null,
+      "description": "La réponse ne contient pas l'en-tête Permissions-Policy attendu.",
+      "evidence": "Permissions-Policy absent de la réponse",
+      "request": "GET https://training.fortinet.com/",
+      "response": "HTTP 200\ncontent-type: text/html; charset=utf-8\ncontent-length: 16170\nconnection: keep-alive\nserver: nginx\ndate: Mon, 14 Dec 2026 08:00:17 GMT\ncontent-language: en\ncontent-script-type: text/javascript\ncontent-style-type: text/css\nx-ua-compatible: IE=edge, IE=edge\ncache-control: no-store, no-cache, must-revalidate, no-transform\npragma: no-cache\nexpires: Mon, 20 Aug 1969 09:23:00 GMT\nlast-modified: Mon, 14 Dec 2026 08:00:17 GMT\nstrict-transport-security: max-age=16070400; includeSubDomains, max-age=31536000; includeSubDomains; preload\nreferrer-policy: strict-origin-when-cross-origin\ncontent-security-policy: frame-ancestors 'self' https://www.tpglearninghub.com.au https://www.vodafonelearning.com.au https://vodhas.stage.kineoplatforms.net https://el03.podc.sl.edst.ibm.com https://dev.training.fortinet.com https://app.smartmobile.fit https://moodle.fitls.com https://enevirtualoe.one.gob.do https://lms.mintic.gov.co https://learning.edx.org https://studio.edx.org https://coursera.org https://educacionsuperior.esit.gob.sv https://aula.esit.gob.sv; upgrade-insecure-requests\nx-content-type-options: nosniff\nx-frame-options: SAMEORIGIN\nx-xss-protection: 1; mode=block\ncontent-encoding: gzip\nset-cookie: cookiesession1=****;Expires=Tue, 14 Dec 2027 08:00:17 GMT;Path=/\nvary: Accept-Encoding\nx-cache: Miss from cloudfront\nvia: 1.1 09b9ef3d790236399240b999dd55093c.cloudfront.net (CloudFront)\nx-amz-cf-pop: LOS50-P4\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: Je-qBpyiCze8I4Xg0R2oH1sRAG2BzbI5CRdvA5Y6Ev_hASJap71agg==",
+      "remediation": "Restreindre les fonctionnalités du navigateur inutiles (caméra, micro, géolocalisation).",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/"
+      ],
+      "cwe": "CWE-693",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "found_at": "2026-12-14T08:00:16+00:00"
+    }
+  ],
+  "coverage": {
+    "executed": [
+      {
+        "name": "tech_detect",
+        "phase": "recon",
+        "duration_seconds": 1.39,
+        "findings": 1
+      },
+      {
+        "name": "cookies",
+        "phase": "config",
+        "duration_seconds": 0.63,
+        "findings": 3
+      },
+      {
+        "name": "security_headers",
+        "phase": "config",
+        "duration_seconds": 1.34,
+        "findings": 1
+      }
+    ],
+    "skipped": [],
+    "failed": [],
+    "issues": []
+  },
+  "limitations": [
+    "Analyse automatisée : elle ne remplace pas un audit manuel (logique métier, contrôle d'accès, chaînes d'attaque).",
+    "Les findings de confiance « À vérifier » sont des indices à confirmer manuellement.",
+    "Seuls les plugins listés dans la couverture ont été exécutés ; l'absence de finding ne prouve pas l'absence de faille.",
+    "Les valeurs sensibles (cookies, jetons, secrets) sont masquées ou non conservées dans ce rapport."
+  ]
+}

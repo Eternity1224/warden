@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "WARDEN",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-14T07:57:42+00:00",
+  "scan": {
+    "target": "https://ouritek.com/",
+    "mode": "full",
+    "started_at": "2026-12-14T07:57:39+00:00",
+    "finished_at": "2026-12-14T07:57:42+00:00",
+    "duration_seconds": 2.24,
+    "requests": 5,
+    "blocked_requests": 0,
+    "config": {
+      "target": "https://ouritek.com/",
+      "mode": "full",
+      "plugins": [
+        "crawler",
+        "forms_params",
+        "js_endpoints"
+      ],
+      "scope_file": null,
+      "include_subdomains": false,
+      "allow_intrusive": false,
+      "rate": 2.0,
+      "timeout": 10.0,
+      "concurrency": 10,
+      "proxy": null,
+      "verify_tls": true,
+      "formats": [
+        "html",
+        "md",
+        "json"
+      ],
+      "output_dir": "output"
+    }
+  },
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "by_confidence": {
+      "confirmed": 0,
+      "probable": 0,
+      "tentative": 0
+    },
+    "plugins": {
+      "executed": 3,
+      "skipped": 0,
+      "failed": 0
+    },
+    "endpoints": 2,
+    "technologies": 0,
+    "subdomains": 0,
+    "coverage_complete": true
+  },
+  "attack_surface": {
+    "technologies": [],
+    "subdomains": [],
+    "endpoints": [
+      {
+        "url": "https://ouritek.com/",
+        "method": "GET",
+        "status_code": 200,
+        "content_type": "text/html",
+        "source": "seed",
+        "params": [
+          {
+            "name": "name",
+            "location": "query",
+            "sample": ""
+          },
+          {
+            "name": "email",
+            "location": "query",
+            "sample": ""
+          },
+          {
+            "name": "company",
+            "location": "query",
+            "sample": ""
+          },
+          {
+            "name": "project_type",
+            "location": "query",
+            "sample": ""
+          },
+          {
+            "name": "message",
+            "location": "query",
+            "sample": ""
+          },
+          {
+            "name": "website",
+            "location": "query",
+            "sample": ""
+          }
+        ]
+      },
+      {
+        "url": "https://ouritek.com/contact.php",
+        "method": "GET",
+        "status_code": null,
+        "content_type": null,
+        "source": "js",
+        "params": []
+      }
+    ]
+  },
+  "findings": [],
+  "coverage": {
+    "executed": [
+      {
+        "name": "crawler",
+        "phase": "crawl",
+        "duration_seconds": 1.39,
+        "findings": 0
+      },
+      {
+        "name": "forms_params",
+        "phase": "crawl",
+        "duration_seconds": 0.01,
+        "findings": 0
+      },
+      {
+        "name": "js_endpoints",
+        "phase": "crawl",
+        "duration_seconds": 0.66,
+        "findings": 0
+      }
+    ],
+    "skipped": [],
+    "failed": [],
+    "issues": []
+  },
+  "limitations": [
+    "Analyse automatisée : elle ne remplace pas un audit manuel (logique métier, contrôle d'accès, chaînes d'attaque).",
+    "Les findings de confiance « À vérifier » sont des indices à confirmer manuellement.",
+    "Seuls les plugins listés dans la couverture ont été exécutés ; l'absence de finding ne prouve pas l'absence de faille.",
+    "Les valeurs sensibles (cookies, jetons, secrets) sont masquées ou non conservées dans ce rapport."
+  ]
+}
